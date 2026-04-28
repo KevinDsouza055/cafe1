@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MyCafe — luxury cinematic design system.
+   Warm coffee tones: espresso, mocha, cream, gold.
+   All colors HSL. */
+
+@layer base {
+  :root {
+    /* Core */
+    --background: 24 20% 6%;           /* deep espresso */
+    --foreground: 36 35% 92%;          /* cream */
+
+    --card: 25 18% 9%;
+    --card-foreground: 36 35% 92%;
+
+    --popover: 25 20% 8%;
+    --popover-foreground: 36 35% 92%;
+
+    /* Brand — warm gold accent */
+    --primary: 36 55% 62%;             /* soft gold */
+    --primary-foreground: 24 30% 8%;
+
+    --secondary: 28 25% 14%;           /* mocha */
+    --secondary-foreground: 36 30% 88%;
+
+    --muted: 26 15% 14%;
+    --muted-foreground: 32 15% 65%;
+
+    --accent: 32 45% 55%;              /* caramel */
+    --accent-foreground: 24 30% 8%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 36 35% 95%;
+
+    --border: 30 15% 18%;
+    --input: 30 15% 18%;
+    --ring: 36 55% 62%;
+
+    --radius: 1rem;
+
+    /* Brand tokens */
+    --espresso: 24 30% 8%;
+    --mocha: 25 22% 14%;
+    --cream: 38 45% 90%;
+    --beige: 34 30% 75%;
+    --gold: 38 60% 60%;
+    --gold-bright: 42 75% 68%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(24 30% 5% / 0.35) 0%, hsl(24 30% 5% / 0.55) 55%, hsl(24 30% 5% / 0.92) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 75% 68%) 0%, hsl(36 55% 52%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(28 22% 13% / 0.8), hsl(24 25% 8% / 0.85));
+    --gradient-radial: radial-gradient(circle at 30% 20%, hsl(36 55% 62% / 0.12), transparent 55%);
+
+    /* Shadows */
+    --shadow-elegant: 0 30px 80px -20px hsl(24 40% 2% / 0.8);
+    --shadow-gold: 0 20px 60px -15px hsl(36 55% 40% / 0.45);
+    --shadow-soft: 0 10px 40px -10px hsl(24 40% 2% / 0.6);
+
+    /* Motion */
+    --ease-silk: cubic-bezier(0.6, 0.05, 0.15, 0.95);
+
+    --sidebar-background: 24 20% 6%;
+    --sidebar-foreground: 36 30% 88%;
+    --sidebar-primary: 36 55% 62%;
+    --sidebar-primary-foreground: 24 30% 8%;
+    --sidebar-accent: 28 25% 14%;
+    --sidebar-accent-foreground: 36 30% 88%;
+    --sidebar-border: 30 15% 18%;
+    --sidebar-ring: 36 55% 62%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html { scroll-behavior: auto; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'ss02';
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--cream));
+  }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+}
+
+@layer components {
+  .glass {
+    background: hsl(25 18% 9% / 0.55);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid hsl(36 40% 70% / 0.1);
+  }
+
+  .glass-strong {
+    background: hsl(25 20% 8% / 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid hsl(36 40% 70% / 0.12);
+  }
+
+  .text-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-4 text-sm font-medium tracking-[0.15em] uppercase transition-all duration-500;
+    background: var(--gradient-gold);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-gold);
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, hsl(42 80% 75%), hsl(38 65% 55%));
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-silk);
+  }
+  .btn-gold:hover::before { opacity: 1; }
+  .btn-gold > * { position: relative; z-index: 1; }
+  .btn-gold:hover { transform: translateY(-2px); }
+
+  .btn-ghost-gold {
+    @apply relative inline-flex items-center justify-center rounded-full px-8 py-4 text-sm font-medium tracking-[0.15em] uppercase transition-all duration-500;
+    border: 1px solid hsl(var(--primary) / 0.4);
+    color: hsl(var(--cream));
+  }
+  .btn-ghost-gold:hover {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.08);
+    transform: translateY(-2px);
+  }
+
+  .hairline { @apply h-px w-full bg-gradient-to-r from-transparent via-primary/40 to-transparent; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs tracking-[0.3em] uppercase text-primary/80;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: hsl(var(--primary) / 0.6);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, black 85%, transparent);
+  }
+}
